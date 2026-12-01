@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## [0.6.1] - 2026-12-01 | Rising World 0.9.4 compatibility
+
+- Update compatibility for Rising World 0.9.4.
+
+
 ## [0.6.0] - 2026-11-28 | OZ Events integration
 
 - Faction lifecycle, membership and extra events are available through OZ Events with per-event controls. Previous Discord event channel settings are ignored.
