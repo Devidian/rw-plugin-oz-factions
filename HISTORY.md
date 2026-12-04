@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## [0.6.2] - 2026-12-04 | Localized tooltips
+
+- Requires OZ Tools 0.31.3 or later.
+
+- Member management buttons now display German or English tooltips for promoting, demoting, transferring leadership and removing members. Promotion identifies the next role.
+
 ## [0.6.1] - 2026-12-01 | Rising World 0.9.4 compatibility
 
 - Update compatibility for Rising World 0.9.4.

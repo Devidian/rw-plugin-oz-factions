@@ -141,15 +141,21 @@ public final class FactionOverlay extends BasePluginOverlayWithTabs {
         OZUIElement actions = new OZUIElement(); actions.setSize(130, 28, false);
         if (factions.isLeader(uiPlayer.getDbID()) && member.role() == FactionRole.OFFICER) {
             AdvancedButton demote = AdvancedButtonFactory.defaultButton(text("tc.factions.members.action.demote"), ignored -> run(() -> { factions.changeRole(uiPlayer.getDbID(), member.playerDbId(), FactionRole.MEMBER); rebuild(); }));
+            demote.setTextTooltip(text("tc.factions.members.demote"));
             demote.setPivot(Pivot.MiddleLeft); demote.setPosition(0, 50, true); demote.setSize(34, 26, false); actions.addChild(demote);
             AdvancedButton transfer = AdvancedButtonFactory.ok(text("tc.factions.members.action.transfer_leadership"), ignored -> confirm(text("tc.factions.members.transfer_leadership_title"), text("tc.factions.members.transfer_leadership_confirm").replace("PH_PLAYER", playerName(member.playerDbId())), () -> { factions.changeRole(uiPlayer.getDbID(), member.playerDbId(), FactionRole.LEADER); rebuild(); }));
+            transfer.setTextTooltip(text("tc.factions.members.transfer_leadership_title"));
             transfer.setPivot(Pivot.MiddleLeft); transfer.setPosition(31, 50, true); transfer.setSize(34, 26, false); actions.addChild(transfer);
         }
         if (member.role() == FactionRole.NEWCOMER || (factions.isLeader(uiPlayer.getDbID()) && member.role() == FactionRole.MEMBER)) {
-            AdvancedButton rank = AdvancedButtonFactory.defaultButton(text("tc.factions.members.action.promote"), ignored -> run(() -> { factions.changeRole(uiPlayer.getDbID(), member.playerDbId(), member.role() == FactionRole.NEWCOMER ? FactionRole.MEMBER : FactionRole.OFFICER); rebuild(); }));
+            boolean newcomer = member.role() == FactionRole.NEWCOMER;
+            FactionRole nextRole = newcomer ? FactionRole.MEMBER : FactionRole.OFFICER;
+            AdvancedButton rank = AdvancedButtonFactory.defaultButton(text("tc.factions.members.action.promote"), ignored -> run(() -> { factions.changeRole(uiPlayer.getDbID(), member.playerDbId(), nextRole); rebuild(); }));
+            rank.setTextTooltip(text(newcomer ? "tc.factions.members.promote_to_member" : "tc.factions.members.promote_to_officer"));
             rank.setPivot(Pivot.MiddleLeft); rank.setPosition(0, 50, true); rank.setSize(34, 26, false); actions.addChild(rank);
         }
         AdvancedButton remove = AdvancedButtonFactory.danger(text("tc.factions.members.action.remove"), ignored -> confirm(text("tc.factions.ui.remove_title"), text("tc.factions.ui.remove_confirm").replace("PH_ID", playerName(member.playerDbId())), () -> { factions.remove(uiPlayer.getDbID(), member.playerDbId()); rebuild(); }));
+        remove.setTextTooltip(text("tc.factions.ui.remove_title"));
         remove.setPivot(Pivot.MiddleRight); remove.setPosition(100, 50, true); remove.setSize(34, 26, false); actions.addChild(remove);
         return new TableCell(actions, 22);
     }
