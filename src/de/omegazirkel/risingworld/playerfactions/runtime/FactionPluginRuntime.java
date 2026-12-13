@@ -3,7 +3,9 @@ package de.omegazirkel.risingworld.playerfactions.runtime;
 import java.nio.file.Path;
 import java.sql.Connection;
 
+import de.omegazirkel.risingworld.OZTools;
 import de.omegazirkel.risingworld.PlayerFactions;
+import de.omegazirkel.risingworld.playerfactions.FactionPvpPreference;
 import de.omegazirkel.risingworld.playerfactions.FactionRepository;
 import de.omegazirkel.risingworld.playerfactions.FactionService;
 import de.omegazirkel.risingworld.playerfactions.FactionShopBridge;
@@ -47,10 +49,12 @@ public final class FactionPluginRuntime {
         new FactionShopBridge(plugin, service).registerOffers();
         PluginGUI.getInstance(plugin).configure(service);
         commands = new FactionPlayerEventHandler(plugin, service, PluginGUI.getInstance(plugin), I18n.getInstance(plugin));
-        combat = new FactionCombatHandler(service);
+        FactionPvpPreference factionPvp = new FactionPvpPreference(OZTools::playerSettings);
+        combat = new FactionCombatHandler(service, factionPvp);
         String name = plugin.getDescription("name");
         PluginMenuManager.registerPluginMenu(new MenuItem(name, "player-factions", name, p -> PluginGUI.getInstance().openMainMenu(p)));
-        FactionPlayerPluginSettings playerSettings = new FactionPlayerPluginSettings(name, plugin.getDescription("version"));
+        FactionPlayerPluginSettings playerSettings = new FactionPlayerPluginSettings(
+                name, plugin.getDescription("version"), factionPvp);
         PluginShortcutVisibility.register(name, playerSettings::shortcutVisible);
         InventoryOverlayButtons.registerButton(name, name, "player-factions", e -> PluginGUI.getInstance().openMainMenu(e.getPlayer()));
         PlayerPluginSettingsOverlay.registerPlayerPluginSettings(playerSettings);

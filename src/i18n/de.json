@@ -26,6 +26,7 @@
       "title": "Plugin Einstellungen für PH_PLUGIN_NAME"
     },
     "setting": {
+      "faction_pvp": "Fraktions-PvP\nNur wenn beide zustimmen.",
       "eventlogs": {
         "label": "Ereignisprotokolle",
         "desc": "Ereignisse auswählen, die an OZ Events gesendet werden.",

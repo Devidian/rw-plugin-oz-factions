@@ -1,6 +1,7 @@
 package de.omegazirkel.risingworld.playerfactions.ui;
 
 import de.omegazirkel.risingworld.OZTools;
+import de.omegazirkel.risingworld.playerfactions.FactionPvpPreference;
 import de.omegazirkel.risingworld.tools.I18n;
 import de.omegazirkel.risingworld.tools.ui.BasePlayerPluginSettingsPanel;
 import de.omegazirkel.risingworld.tools.ui.InventoryOverlayPanel;
@@ -10,10 +11,12 @@ import de.omegazirkel.risingworld.tools.ui.PluginShortcutVisibility;
 import net.risingworld.api.objects.Player;
 
 public class FactionPlayerPluginSettings extends PlayerPluginSettings {
+    private final FactionPvpPreference factionPvp;
 
-    public FactionPlayerPluginSettings(String pluginLabel, String pluginVersion) {
+    public FactionPlayerPluginSettings(String pluginLabel, String pluginVersion, FactionPvpPreference factionPvp) {
         this.pluginLabel = pluginLabel;
         this.pluginVersion = pluginVersion;
+        this.factionPvp = factionPvp;
     }
 
     public boolean shortcutVisible(Player player) {
@@ -41,6 +44,17 @@ public class FactionPlayerPluginSettings extends PlayerPluginSettings {
                     redrawContent();
                 }));
                 flexWrapper.addChild(setting);
+
+                int playerDbId = uiPlayer.getDbID();
+                boolean pvpEnabled = factionPvp.isEnabled(playerDbId);
+                I18n translation = I18n.getInstance(pluginLabel);
+                OZUIElement pvpSetting = defaultSettingsContainer();
+                pvpSetting.addChild(defaultSettingsLabel(translation.get("tc.setting.faction_pvp", uiPlayer)));
+                pvpSetting.addChild(switchButtons(uiPlayer, pvpEnabled, event -> {
+                    factionPvp.setEnabled(playerDbId, !pvpEnabled);
+                    redrawContent();
+                }));
+                flexWrapper.addChild(pvpSetting);
             }
 
         };

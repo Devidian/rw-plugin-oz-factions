@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## [0.7.0] - 2026-12-13
+
+- Enable Faction PvP in player settings to fight consenting members of your faction. Both players must opt in. Other protections remain in effect.
+
 ## [0.6.2] - 2026-12-04 | Localized tooltips
 
 - Requires OZ Tools 0.31.3 or later.

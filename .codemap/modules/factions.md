@@ -10,7 +10,8 @@ Own faction membership, applications, roles and SQLite. The facade exposes facti
 - [`PlayerFactions`](../../src/de/omegazirkel/risingworld/PlayerFactions.java) — public facade and event listener.
 - [`FactionService`](../../src/de/omegazirkel/risingworld/playerfactions/FactionService.java) — faction workflows.
 - [`FactionRepository`](../../src/de/omegazirkel/risingworld/playerfactions/FactionRepository.java) — SQLite data.
-- [`FactionCombatHandler`](../../src/de/omegazirkel/risingworld/playerfactions/runtime/FactionCombatHandler.java) — PvP event handler.
+- [`FactionCombatHandler`](../../src/de/omegazirkel/risingworld/playerfactions/runtime/FactionCombatHandler.java) — cancels attributed same-faction hits unless both players opt in. It preserves any existing event cancellation.
+- [`FactionPvpPreference`](../../src/de/omegazirkel/risingworld/playerfactions/FactionPvpPreference.java) — per-player opt-in persisted by OZ Tools, disabled by default.
 - [Leadership transfer tests](../../src-test/de/omegazirkel/risingworld/playerfactions/FactionLeadershipTransferTest.java) cover atomic role and leader updates, failure rollback and stale requests. [Other tests](../../src-test/de/omegazirkel/risingworld/playerfactions/) cover repository behavior.
 - [Historical leadership repair](../../scripts/repair-faction-leadership.py) inspects isolated SQLite snapshots and can write a separately reviewed copy.
 - [Repository index](../README.md) and [settings defaults](../../src/settings.default.json).

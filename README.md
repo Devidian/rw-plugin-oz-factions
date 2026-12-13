@@ -8,6 +8,14 @@ OZ - Factions lets players found and manage one faction each. It owns
 faction membership, applications, faction permission groups, faction accounts
 and same-faction PvP protection.
 
+**Faction PvP** is off by default. In the Factions player settings, both players must
+enable it to damage each other with melee or ranged weapons while in the same faction.
+Changes apply immediately and are saved per player. Land Claim, server rules and other
+plugins can still prevent damage. Factions applies this rule to
+[`PlayerHitPlayerEvent`](https://javadoc.rising-world.net/latest/net/risingworld/api/events/player/PlayerHitPlayerEvent.html),
+which identifies both the attacker and the target. Area explosions and damage events
+without an attacker retain their existing handling.
+
 Faction leaders and officers may manage faction Service NPCs, market criers, and traders within their respective purchased license counts. A faction with any of these NPCs cannot be dissolved until they are removed.
 
 ## Dependencies

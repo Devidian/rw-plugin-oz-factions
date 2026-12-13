@@ -26,6 +26,7 @@
       "title": "Plugin Settings for PH_PLUGIN_NAME"
     },
     "setting": {
+      "faction_pvp": "Faction PvP\nBoth players must opt in.",
       "eventlogs": {
         "label": "Event logs",
         "desc": "Select events sent to OZ Events.",
