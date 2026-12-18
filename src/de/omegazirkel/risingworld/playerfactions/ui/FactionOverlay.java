@@ -164,7 +164,11 @@ public final class FactionOverlay extends BasePluginOverlayWithTabs {
         label(text("tc.factions.ui.create_name"), 16, 18, 300); UITextField name = field(16, 42, 310, 30, 20);
         label(text("tc.factions.ui.create_color"), 16, 88, 300); UITextField color = field(16, 112, 130, 30, 7); color.setReadOnly(true); color.setText("#FFFFFF");
         UILabel colorPreview = colorPreview("#FFFFFF", 158, 112, 168);
-        button(text("tc.factions.ui.choose_color"), 16, 150, 210, () -> chooseColor(text("tc.factions.ui.create_color"), "#FFFFFF", selected -> { color.setText(selected); colorPreview.setText(colorText(selected)); }));
+        button(text("tc.factions.ui.choose_color"), 16, 150, 210, () ->
+                color.getCurrentText(uiPlayer, current -> chooseColor(text("tc.factions.ui.create_color"), current, selected -> {
+                    color.setText(selected);
+                    colorPreview.setText(colorText(selected));
+                })));
         label(text("tc.factions.ui.create_cost").replace("PH_PRICE", Long.toString(factions.foundationCost())).replace("PH_CURRENCY", factions.currencyIdentifier()), 16, 198, 650);
         label(text("tc.factions.ui.create_transfer"), 16, 226, 650);
         button(text("tc.factions.ui.create_submit"), 16, 273, 210, () -> name.getCurrentText(uiPlayer, n -> color.getCurrentText(uiPlayer, c -> confirm(text("tc.factions.ui.create_title"), text("tc.factions.ui.create_confirm").replace("PH_NAME", n == null ? "" : n), () -> { factions.create(uiPlayer, n, c); tab = Tab.MEMBERS; rebuild(); }))));
@@ -221,7 +225,10 @@ public final class FactionOverlay extends BasePluginOverlayWithTabs {
     private UILabel richLabel(String value, float x, float y, float width) { UILabel label = new UILabel(value); label.setRichTextEnabled(true); label.setPivot(Pivot.UpperLeft); label.setPosition(x, y, false); label.setSize(width, 28, false); body.addChild(label); return label; }
     private void chooseColor(String title, String initialColor, java.util.function.Consumer<String> selected) { uiPlayer.showColorPicker(title, colorInt(initialColor), value -> { if (value != null) selected.accept(colorCodeFromPickerValue(value)); }); }
     public static String colorCodeFromPickerValue(int value) { return String.format("#%06X", (value >>> 8) & 0xFFFFFF); }
-    private static int colorInt(String color) { try { return Integer.parseInt(color.replace("#", ""), 16); } catch (NumberFormatException ex) { return 0xFFFFFF; } }
+    static int colorInt(String color) {
+        if (color == null || !color.matches("#?[0-9a-fA-F]{6}")) return 0xFFFFFFFF;
+        return (Integer.parseInt(color.replace("#", ""), 16) << 8) | 0xFF;
+    }
     private static String colorText(String color) { return "<color=" + color + ">■ " + color + "</color>"; }
     private void button(String value, float x, float y, float width, Runnable action) { AdvancedButton button = AdvancedButtonFactory.defaultButton(value, ignored -> run(action)); button.setPivot(Pivot.UpperLeft); button.setPosition(x, y, false); button.setSize(width, 30, false); body.addChild(button); }
     private String text(String key) { return t().get(key, uiPlayer); }

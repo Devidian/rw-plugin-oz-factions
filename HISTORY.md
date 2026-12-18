@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## [0.7.1] - 2026-12-18
+
+- Reopening the picker shows the current faction color, including during faction creation.
+- Requires Rising World 0.9.4.5 and OZ Tools 0.37.0.
+
 ## [0.7.0] - 2026-12-13
 
 - Enable Faction PvP in player settings to fight consenting members of your faction. Both players must opt in. Other protections remain in effect.

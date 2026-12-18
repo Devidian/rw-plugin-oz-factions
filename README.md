@@ -1,6 +1,8 @@
 # OZ - Factions
 
-**Build baseline:** JDK 25 (`--release 25`) and the bundled Rising World PluginAPI 0.9.4 JAR.
+Requires Rising World 0.9.4.5 and OZ Tools 0.37.0. Reopening the picker shows the current faction color, including during faction creation.
+
+**Build baseline:** JDK 25 (`--release 25`) and the bundled Rising World PluginAPI 0.9.4.5 JAR.
 
 Players can hide the Factions shortcut in the plugin settings. It remains visible by default.
 
@@ -68,7 +70,7 @@ is unavailable, use an isolated cache with `-Dmaven.repo.local=/tmp/...`.
 
 Each event code has an `eventLogs.<code>.enabled` world setting and an administrator setting. Missing values default to enabled. The switches only control event reporting.
 
-Event reports use the optional OZ Events provider. Install OZ Tools 0.31.3 or later before installing this plugin.
+Event reports use the optional OZ Events provider. Install OZ Tools 0.37.0 or later before installing this plugin.
 Gameplay continues when OZ Events is absent. Existing Discord event channel and thread
 settings no longer route these reports. Configure the event language, retention and
 optional Discord forwarding in OZ Events. Forwarding is disabled by default and
